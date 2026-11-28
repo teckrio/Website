@@ -1803,3 +1803,7 @@ body.sheet-open { overflow: hidden; }
 }
 .model-picked [data-model-colour] { color: var(--slate); }
 .field.invalid .model-list, .field.invalid .model-search { border-color: var(--danger); }
+
+/* sell form: WhatsApp opt-in under the mobile number */
+.choice.optin { display: inline-flex; margin-top: 10px; }
+.choice.optin span { font-size: 0.9rem; }
