@@ -199,7 +199,7 @@ const SCHEMAS = {
   sell: {
     required: ["platform", "brand", "model", "storage", "imei1", "imei2", "name", "mobile", "email", "address", "city", "pincode"],
     optional: [
-      "ram", "colour", "batteryHealth", "screenDamage", "bodyScratches", "deviceAge",
+      "ram", "colour", "whatsappOptIn", "batteryHealth", "screenDamage", "bodyScratches", "deviceAge",
       "box", "bill", "charger", "catalogVersion",
     ],
   },
@@ -410,6 +410,7 @@ function sellRequestPayload(record) {
       name: record.name,
       phone: record.mobile,
       email: record.email,
+      whatsappOptIn: record.whatsappOptIn === "Yes", // ticked on the sell form
       address: record.address,
       city: record.city,
       pincode: record.pincode,
