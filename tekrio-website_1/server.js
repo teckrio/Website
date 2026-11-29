@@ -88,7 +88,8 @@ function readLeads() {
 // ---------------------------------------------------------------------
 const PHOTOS_DIR = path.join(DATA_DIR, "photos");
 const PHOTO_SLOTS = ["front", "back", "top", "bottom", "left", "right"];
-const REQUIRED_PHOTO_SLOTS = ["front", "back"];
+const REQUIRED_PHOTO_SLOTS = PHOTO_SLOTS; // all six sides
+const PHOTO_LABELS = { front: "front", back: "back", top: "top edge", bottom: "bottom edge", left: "left side", right: "right side" };
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024; // one shrunk photo is ~150-400 KB
 const SELL_BODY_MAX_BYTES = 10 * 1024 * 1024; // six photos as base64 + the form
 const LEAD_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -116,7 +117,7 @@ function parsePhotos(raw) {
     photos[slot] = bytes;
   }
   const missing = REQUIRED_PHOTO_SLOTS.find((slot) => !photos[slot]);
-  if (missing) return { ok: false, message: `Add a photo of the ${missing} of your device.` };
+  if (missing) return { ok: false, message: `Add a photo of the ${PHOTO_LABELS[missing]} of your device.` };
   return { ok: true, photos };
 }
 async function savePhotos(leadId, photos) {
