@@ -91,8 +91,8 @@ section { padding: 88px 0; }
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.96rem;
-  padding: 13px 24px;
-  border-radius: var(--radius-s);
+  padding: 16px 26px;
+  border-radius: 12px; /* matches the cards and the logo tile */
   border: 1.5px solid transparent;
   cursor: pointer;
   text-decoration: none;
@@ -445,7 +445,7 @@ section { padding: 88px 0; }
   position: absolute;
   inset: -3px;
   padding: 2px;
-  border-radius: 6px;
+  border-radius: 15px;
   background: conic-gradient(from var(--btn-angle), transparent 0 55%, var(--gold) 72%, #fff 78%, var(--gold) 84%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -1809,3 +1809,270 @@ body.sheet-open { overflow: hidden; }
 /* sell form: WhatsApp opt-in under the mobile number */
 .choice.optin { display: inline-flex; margin-top: 10px; }
 .choice.optin span { font-size: 0.9rem; }
+
+/* =========================================================
+   Opening animation (public/js/intro.js)
+   First page of a visit only: the "T" tile pops in with a light
+   sweep, TEKRIO rises letter by letter, the tagline fades in, then
+   the lockup glides into the header as the page fades in (~3 s).
+   ========================================================= */
+html.intro::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 50% 50%, rgba(34, 211, 238, .14), transparent 70%),
+    var(--ink);
+  /* fallback: never leave the page covered, even if the script stops */
+  animation: tekrioIntroGone 0.01s linear 6s forwards;
+}
+html.intro-fly::before { opacity: 0; transition: opacity 900ms ease 250ms; }
+html.intro .site-header .brand { visibility: hidden; }
+
+.intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  cursor: pointer;
+  animation: tekrioIntroGone 0.01s linear 6s forwards;
+}
+.intro-lockup {
+  position: fixed;
+  margin: 0;
+  transform-origin: center;
+  will-change: transform;
+}
+.intro-tile {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: tekrioIntroTile 700ms cubic-bezier(.2, .9, .3, 1.3) both;
+}
+.intro-tile .brand-logo { transition: none; }
+.intro-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .8) 50%, transparent 70%);
+  transform: translateX(-130%);
+  animation: tekrioIntroShine 900ms ease-in-out 650ms both;
+}
+.intro-letter {
+  display: inline-block;
+  animation: tekrioIntroLetter 520ms cubic-bezier(.2, .9, .3, 1.2) both;
+  animation-delay: calc(550ms + var(--i) * 80ms);
+}
+.intro-lockup .brand-tag { animation: tekrioIntroFade 600ms ease 1250ms both; }
+html.intro-fly .intro-tile { box-shadow: none; }
+
+@keyframes tekrioIntroTile {
+  from { opacity: 0; transform: scale(.3) rotate(-14deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes tekrioIntroShine { to { transform: translateX(130%); } }
+@keyframes tekrioIntroLetter {
+  from { opacity: 0; transform: translateY(60%); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes tekrioIntroFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes tekrioIntroGone { to { opacity: 0; visibility: hidden; } }
+.site-header .brand.intro-landed .brand-logo { animation: tekrioIntroRipple 1100ms ease-out; }
+@keyframes tekrioIntroRipple {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 211, 238, .75); }
+  100% { box-shadow: 0 0 0 22px rgba(34, 211, 238, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.intro::before, .intro-stage { display: none; }
+  html.intro .site-header .brand { visibility: visible; }
+}
+
+/* =========================================================
+   Home page (content/pages/home.html, public/js/home.js)
+   ========================================================= */
+
+/* ---------- hero ---------- */
+.v2-hero h1 { max-width: 15ch; }
+.v2-assure {
+  list-style: none; margin: 26px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 10px 22px;
+  font-size: .95rem; font-weight: 600; color: var(--slate-on-dark);
+}
+.v2-assure span {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; margin-right: 6px; border-radius: 50%;
+  background: rgba(34, 211, 238, .16); color: var(--gold); font-size: .72rem; font-weight: 800;
+}
+
+/* the seller's request card: buyers making offers -> one best offer */
+.v2-card .dc-body { padding: 14px 17px 17px; }
+.v2-track { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 11px; }
+.v2-track li {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  font-size: 12.5px; font-weight: 600; color: #8A96AD;
+  transition: color 300ms ease;
+}
+.v2-dot {
+  width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%;
+  border: 2px solid var(--line); background: var(--white);
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+.v2-track li.is-active { color: var(--ink); }
+.v2-track li.is-active .v2-dot { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-tint); animation: v2Pulse 1.2s ease-in-out infinite; }
+.v2-track li.is-done { color: var(--ink); }
+.v2-track li.is-done .v2-dot {
+  border-color: var(--verified); background: var(--verified)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat;
+  animation: none; box-shadow: none;
+}
+.v2-buyers { display: inline-flex; margin-left: auto; }
+.v2-buyers i {
+  width: 18px; height: 18px; border-radius: 50%; margin-left: -6px;
+  border: 2px solid var(--white); background: linear-gradient(135deg, #38BDF8, var(--teal-deep));
+  opacity: 0; transform: scale(.4);
+  transition: opacity 260ms ease, transform 320ms cubic-bezier(.2, .9, .3, 1.4);
+}
+.v2-buyers i:nth-child(2) { background: linear-gradient(135deg, #22D3EE, #0E7490); }
+.v2-buyers i:nth-child(3) { background: linear-gradient(135deg, #818CF8, #4338CA); }
+.v2-buyers i:nth-child(4) { background: linear-gradient(135deg, #34D399, #047857); }
+.v2-buyers i.is-in { opacity: 1; transform: none; }
+
+.v2-best {
+  display: grid; justify-items: center; gap: 2px;
+  margin-bottom: 12px; padding: 14px 10px;
+  border-radius: 14px; background: var(--teal-tint);
+  opacity: .35; transform: scale(.96);
+  transition: opacity 400ms ease, transform 500ms cubic-bezier(.2, .9, .3, 1.3), background-color 400ms ease;
+}
+.v2-best span { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-deep); }
+.v2-best b { font-family: var(--font-display); font-size: 28px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+.v2-best small { font-size: 11px; color: var(--slate); }
+.v2-best.is-ready { opacity: 1; transform: none; }
+.v2-card .dc-btn.is-ready { box-shadow: 0 0 0 4px rgba(2, 132, 199, .18), 0 12px 24px -10px rgba(2, 132, 199, .7); transform: translateY(-1px); }
+@keyframes v2Pulse { 50% { box-shadow: 0 0 0 7px rgba(2, 132, 199, .08); } }
+
+/* ---------- how it works: icon steps on a rail that fills as you scroll ---------- */
+.v2-steps { --progress: 0; position: relative; display: grid; gap: 26px; }
+.v2-step { position: relative; display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; align-items: start; align-content: start; }
+.v2-step h3 { margin: 4px 0 4px; font-size: 1.08rem; }
+.v2-step p { grid-column: 2; margin: 0; font-size: .95rem; color: #46536B; }
+.v2-step-ic {
+  grid-row: span 2; position: relative; z-index: 1;
+  width: 56px; height: 56px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--white); border: 1.5px solid var(--line); color: #8A96AD;
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease), color 400ms var(--ease), transform 400ms var(--ease), box-shadow 400ms var(--ease);
+}
+.v2-step-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v2-step.is-reached .v2-step-ic {
+  background: var(--teal); border-color: var(--teal); color: var(--white);
+  transform: scale(1.06); box-shadow: 0 12px 24px -12px rgba(2, 132, 199, .8);
+}
+/* rail: down the left on phones */
+.v2-steps::before, .v2-steps::after {
+  content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px; border-radius: 2px;
+}
+.v2-steps::before { background: var(--line); }
+.v2-steps::after { background: var(--teal); transform-origin: top; transform: scaleY(var(--progress)); }
+@media (min-width: 900px) {
+  .v2-steps { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .v2-step { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .v2-step-ic { grid-row: auto; margin-bottom: 14px; }
+  .v2-step p { grid-column: auto; }
+  .v2-steps::before, .v2-steps::after { left: 10%; right: 10%; top: 27px; bottom: auto; width: auto; height: 2px; }
+  .v2-steps::after { transform-origin: left; transform: scaleX(var(--progress)); }
+}
+
+/* ---------- why TEKRIO ---------- */
+.v2-why { display: grid; gap: 18px; }
+@media (min-width: 700px) { .v2-why { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .v2-why { grid-template-columns: repeat(4, 1fr); } }
+.v2-why-card {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 26px 22px 20px; background: var(--white);
+  border: 1px solid var(--line); border-radius: 14px;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+}
+.v2-why-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--teal-tint); }
+.v2-why-card h3 { margin: 6px 0 0; font-size: 1.1rem; }
+.v2-why-card p { margin: 0; font-size: .95rem; color: #46536B; flex: 1; }
+.v2-why-card:nth-child(2) .mark-badge { background: var(--teal-tint); color: var(--teal-deep); }
+.v2-why-card:nth-child(3) .mark-badge { background: #E9F7FE; color: #075985; }
+.v2-why-card:nth-child(4) .mark-badge { background: var(--gold-light); color: #92400E; }
+.v2-vs {
+  align-self: flex-start; margin-top: 6px; padding: 5px 10px; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; color: #8A96AD; background: var(--paper);
+  text-decoration: line-through; text-decoration-color: rgba(138, 150, 173, .6);
+}
+
+/* ---------- partners ---------- */
+.v2-partners-section { padding: 64px 0; }
+.v2-partners { display: grid; gap: 18px; }
+@media (min-width: 760px) { .v2-partners { grid-template-columns: 1fr 1fr; } }
+.v2-partner {
+  display: block; padding: 26px 26px 22px; border-radius: 14px; text-decoration: none; color: inherit;
+  background: var(--ink); border: 1px solid var(--line-dark, rgba(255, 255, 255, .08));
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+.v2-partner:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.v2-partner .kicker { color: var(--gold); }
+.v2-partner h3 { color: var(--white); margin: 6px 0 8px; }
+.v2-partner p { color: var(--slate-on-dark); font-size: .95rem; margin-bottom: 14px; }
+.v2-partner .v2-link { color: var(--gold); }
+.v2-link { font-weight: 700; color: var(--teal); text-decoration: none; }
+.v2-link:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-track li.is-active .v2-dot { animation: none; }
+  .v2-best, .v2-buyers i, .v2-step-ic { transition: none; }
+}
+
+/* =========================================================
+   Buttons and header: an arrow on the main action, full-width
+   buttons on phones, and "Sell Your Device" as a button in the header.
+   ========================================================= */
+.btn-gold::after {
+  content: "\2192";
+  font-weight: 700;
+  transition: transform 200ms var(--ease);
+}
+.btn-gold:hover::after, .btn-gold:focus-visible::after { transform: translateX(4px); }
+.btn-gold[disabled]::after { content: none; } /* e.g. "Uploading photos... 45%" */
+.mobile-sell-bar .btn { border-radius: 10px; padding: 12px 18px; }
+
+/* header: the main action stands out, the sign-ups stay quiet */
+.header-actions .login-link[href="/sell.html"] {
+  margin-left: 4px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--teal);
+  color: var(--white);
+  font-weight: 600;
+  box-shadow: 0 8px 18px -10px rgba(2, 132, 199, .8);
+  transition: background-color 150ms ease, box-shadow 200ms ease, transform 120ms var(--ease);
+}
+.header-actions .login-link[href="/sell.html"]::after { content: none; }
+.header-actions .login-link[href="/sell.html"]:hover {
+  background: var(--teal-deep);
+  color: var(--white);
+  box-shadow: 0 10px 22px -10px rgba(34, 211, 238, .7);
+}
+.header-actions .login-link[href="/sell.html"]:active { transform: translateY(1px); }
+
+/* phones: full width, equal size, centred */
+@media (max-width: 599px) {
+  .hero-ctas, .cta-row { flex-direction: column; align-items: stretch; }
+  .hero-ctas .btn, .cta-row .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .btn-gold::after { transition: none; } }
+
+/* the full header needs ~1430px; below that the sign-up links overflowed
+   (1280-1430px). Retailers and Buyers stay in the menu. */
+@media (max-width: 1499px) {
+  .header-actions .login-link:not([href="/sell.html"]) { display: none; }
+}

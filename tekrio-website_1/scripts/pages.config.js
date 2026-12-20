@@ -29,7 +29,7 @@ module.exports = [
     active: "home",
     title: "TEKRIO - Pre-Owned Device Marketplace | Sell Your Device",
     description:
-      "Sell your pre-owned phone or device on TEKRIO. Verified buyers make offers through trusted partnered stores, and you get the highest offer.",
+      "Sell your pre-owned phone on TEKRIO for the highest offer from verified buyers, with doorstep pickup and payment on the spot by UPI or cash.",
     schema: ORG_SCHEMA,
   },
   {
