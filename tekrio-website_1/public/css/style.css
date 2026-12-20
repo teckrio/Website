@@ -1077,6 +1077,8 @@ body.sheet-open { overflow: hidden; }
 .sell-done h2 { margin: 14px 0 10px; }
 .next-list { padding-left: 1.2em; color: var(--slate); }
 .next-list li { margin-bottom: 10px; }
+.next-sublist { padding-left: 1.2em; margin-top: 8px; list-style: lower-alpha; }
+.next-sublist li { margin-bottom: 6px; }
 .price-note {
   border-left: 3px solid #92400E;
   background: var(--gold-light);
@@ -1803,3 +1805,7 @@ body.sheet-open { overflow: hidden; }
 }
 .model-picked [data-model-colour] { color: var(--slate); }
 .field.invalid .model-list, .field.invalid .model-search { border-color: var(--danger); }
+
+/* sell form: WhatsApp opt-in under the mobile number */
+.choice.optin { display: inline-flex; margin-top: 10px; }
+.choice.optin span { font-size: 0.9rem; }
