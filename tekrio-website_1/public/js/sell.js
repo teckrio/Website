@@ -321,7 +321,10 @@
   // to upload on mobile data, and redrawing drops the file's metadata (such
   // as the GPS location phones embed). FileReader gives a data: URL, which
   // the Content-Security-Policy allows for images (blob: URLs it doesn't).
-  var MAX_EDGE = 1600;
+  // 1280 px at quality 0.72 keeps a photo around 120-250 KB (about half of
+  // 1600 px at 0.8), still sharp enough for buyers to check scratches.
+  var MAX_EDGE = 1280;
+  var JPEG_QUALITY = 0.72;
   var photos = {}; // slot -> JPEG data: URL
   var busy = {}; // slot -> true while a photo is being shrunk
   function shrink(file) {
@@ -338,7 +341,7 @@
           canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
           canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.8));
+          resolve(canvas.toDataURL("image/jpeg", JPEG_QUALITY));
         };
         img.src = reader.result;
       };
@@ -585,14 +588,28 @@
     submitBtn.disabled = true;
     submitBtn.textContent = "Uploading photos...";
 
-    fetch("/api/leads/sell", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+    // XMLHttpRequest rather than fetch: it reports upload progress, so the
+    // seller sees the photos moving instead of a button that seems stuck.
+    new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", "/api/leads/sell");
+      xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.upload.onprogress = function (ev) {
+        if (!ev.lengthComputable) return;
+        var pct = Math.min(99, Math.round((ev.loaded / ev.total) * 100));
+        submitBtn.textContent = "Uploading photos... " + pct + "%";
+      };
+      xhr.upload.onload = function () { submitBtn.textContent = "Sending to buyers..."; };
+      xhr.onload = function () {
+        var data = null;
+        try { data = JSON.parse(xhr.responseText); } catch (err) { /* not JSON */ }
+        resolve({ ok: xhr.status >= 200 && xhr.status < 300, data: data });
+      };
+      xhr.onerror = function () { reject(new Error("network")); };
+      xhr.ontimeout = function () { reject(new Error("timeout")); };
+      xhr.timeout = 120000;
+      xhr.send(JSON.stringify(payload));
     })
-      .then(function (res) {
-        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
-      })
       .then(function (result) {
         if (!result.ok) {
           statusEl.textContent = (result.data && result.data.message) || "Something went wrong. Please try again.";
@@ -600,6 +617,10 @@
           return;
         }
         document.getElementById("sellRef").textContent = result.data.reference || "";
+        // WhatsApp only goes to sellers who ticked it
+        if (payload.whatsappOptIn !== "Yes") {
+          document.querySelectorAll("#sellDone .sell-channels").forEach(function (el) { el.textContent = "email"; });
+        }
         form.hidden = true;
         document.getElementById("sellDone").hidden = false;
         markJourney(3);
