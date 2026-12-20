@@ -1,10 +1,9 @@
-<section class="hero">
+<!-- 1. HERO: one promise, one action, three reassurances -->
+<section class="hero v2-hero">
   <svg class="hero-net" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g stroke="rgba(34,211,238,.35)" stroke-width="1">
-      <line x1="40" y1="90" x2="230" y2="180"/>
-      <line x1="230" y1="180" x2="120" y2="320"/>
-      <line x1="230" y1="180" x2="400" y2="120"/>
-      <line x1="120" y1="320" x2="40" y2="470"/>
+      <line x1="40" y1="90" x2="230" y2="180"/><line x1="230" y1="180" x2="120" y2="320"/>
+      <line x1="230" y1="180" x2="400" y2="120"/><line x1="120" y1="320" x2="40" y2="470"/>
       <line x1="400" y1="120" x2="580" y2="240"/>
     </g>
     <g fill="#22D3EE" opacity=".8">
@@ -12,37 +11,47 @@
       <circle cx="400" cy="120" r="3.5"/><circle cx="40" cy="470" r="3"/><circle cx="580" cy="240" r="3"/>
     </g>
   </svg>
-  <div class="container hero-inner hero-single">
+  <div class="container hero-inner">
     <div>
       <span class="eyebrow-stamp">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7.5L5.5 11L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Pre-Owned Device Marketplace
       </span>
-      <h1>Sell your pre-owned device to <span class="hero-accent">verified buyers</span>, through a retailer and marketplace you trust.</h1>
-      <p class="lede">TEKRIO brings customers, retailers and verified buyers onto one marketplace. Tell us about your device, verified buyers make offers, and we bring you the highest one &mdash; transparently.</p>
+      <h1>Sell your phone for the <span class="hero-accent">highest offer</span> from verified buyers.</h1>
+      <p class="lede">Tell us about your device in a few minutes. Verified buyers make offers, we bring you the highest one, and the buyer picks it up from your door.</p>
       <div class="hero-ctas">
         <a href="/sell.html" class="btn btn-gold">Sell Your Device</a>
         <a href="/how-it-works.html" class="btn btn-outline-light">See How It Works</a>
       </div>
+      <ul class="v2-assure">
+        <li><span aria-hidden="true">✓</span> Free for you</li>
+        <li><span aria-hidden="true">✓</span> No haggling</li>
+        <li><span aria-hidden="true">✓</span> Paid on the spot, UPI or cash</li>
+      </ul>
     </div>
+
+    <!-- the seller's view: offers come in, then ONE best offer (never a list of prices) -->
     <div class="hero-stage" aria-hidden="true">
       <div class="hero-stage-backcard"></div>
-      <!-- offers stack up one by one, then the best one is picked (main.js);
-           without JS or with reduced motion it shows the finished state -->
-      <div class="device-card" data-offer-stack>
+      <div class="device-card v2-card" data-v2-offer>
         <div class="dc-top">
-          <div class="dc-kicker">Live offers</div>
+          <div class="dc-kicker">Your request</div>
           <div class="dc-title">iPhone 13 &middot; 128GB</div>
         </div>
         <div class="dc-body">
-          <div class="dc-row"><span>Offers received</span><b data-offer-count>4 buyers</b></div>
-          <div class="dc-offers">
-            <div class="dc-offer-item"><span class="dc-tick"></span>Buyer 1<b>&#8377;26,900</b></div>
-            <div class="dc-offer-item"><span class="dc-tick"></span>Buyer 2<b>&#8377;27,500</b></div>
-            <div class="dc-offer-item"><span class="dc-tick"></span>Buyer 3<b>&#8377;25,800</b></div>
-            <div class="dc-offer-item is-best" data-best><span class="dc-tick"></span>Buyer 4<small>BEST</small><b>&#8377;28,400</b></div>
+          <ol class="v2-track">
+            <li class="is-done"><span class="v2-dot"></span>Details &amp; photos received</li>
+            <li data-v2-making><span class="v2-dot"></span>Verified buyers making offers
+              <span class="v2-buyers"><i></i><i></i><i></i><i></i></span>
+            </li>
+            <li data-v2-ready><span class="v2-dot"></span>Your best offer is ready</li>
+          </ol>
+          <div class="v2-best" data-v2-best>
+            <span>Your best offer</span>
+            <b data-v2-amount>&#8377;28,400</b>
+            <small>Open for 4 hours</small>
           </div>
-          <div class="dc-btn">Accept &amp; schedule pickup</div>
+          <div class="dc-btn">Accept offer</div>
         </div>
       </div>
       <div class="hero-chip c1"><span class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Verified buyers</div>
@@ -52,7 +61,7 @@
   </div>
 </section>
 
-<!-- the same brands the Sell form offers; scrolls on its own once main.js runs -->
+<!-- 2. BRANDS (unchanged) -->
 <section class="brand-strip" aria-label="Brands you can sell">
   <div class="container brand-strip-inner">
     <p class="brand-strip-label">Sell phones from</p>
@@ -65,181 +74,140 @@
   </div>
 </section>
 
+<!-- 3. HOW IT WORKS: icons + one short line each -->
 <section>
   <div class="container">
     <div class="section-head center mx-auto">
       <span class="kicker">How it works</span>
-      <h2>Five simple steps to sell your device</h2>
+      <h2>Five simple steps</h2>
     </div>
-    <div class="steps steps-5">
-      <div class="step">
-        <span class="step-num">1</span>
-        <h3>Select device</h3>
-        <p>Choose your device type and model.</p>
+    <div class="v2-steps" data-v2-steps>
+      <div class="v2-step">
+        <span class="v2-step-ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+        <h3>Select device</h3><p>Pick your brand and model.</p>
       </div>
-      <div class="step">
-        <span class="step-num">2</span>
-        <h3>Add details</h3>
-        <p>Tell us its storage, condition and accessories.</p>
+      <div class="v2-step">
+        <span class="v2-step-ic"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+        <h3>Add details</h3><p>Condition, accessories and photos.</p>
       </div>
-      <div class="step">
-        <span class="step-num">3</span>
-        <h3>Buyers make offers</h3>
-        <p>Verified buyers review your device details and photos, then make their offers.</p>
+      <div class="v2-step">
+        <span class="v2-step-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M11 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg></span>
+        <h3>Buyers make offers</h3><p>Verified buyers review your device.</p>
       </div>
-      <div class="step">
-        <span class="step-num">4</span>
-        <h3>Get your best offer</h3>
-        <p>We bring you the highest offer. No comparing, no haggling.</p>
+      <div class="v2-step">
+        <span class="v2-step-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
+        <h3>Get your best offer</h3><p>On WhatsApp and email.</p>
       </div>
-      <div class="step">
-        <span class="step-num">5</span>
-        <h3>Complete transaction</h3>
-        <p>The buyer collects your device from your doorstep and pays you on the spot.</p>
+      <div class="v2-step">
+        <span class="v2-step-ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10h3l2.5 3v4h-5.5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></span>
+        <h3>Complete transaction</h3><p>Pickup at your door, paid on the spot.</p>
       </div>
     </div>
-    <p class="text-center" style="margin:32px auto 0;"><a href="/sell.html" class="btn btn-gold">Start Selling</a></p>
+    <p class="text-center" style="margin:36px auto 0;"><a href="/sell.html" class="btn btn-gold">Sell Your Device</a></p>
   </div>
 </section>
 
-<!-- words light up as the statement scrolls through the screen (main.js) -->
-<section class="statement-section">
-  <div class="container">
-    <p class="scroll-statement" data-scroll-statement>Your device. Multiple verified buyers make offers. You get the highest one, with no haggling.</p>
-  </div>
-</section>
-
-<section class="compare-section">
-  <div class="container">
-    <div class="section-head center mx-auto">
-      <span class="kicker">Why it&rsquo;s better</span>
-      <h2>TEKRIO vs selling to a local shop</h2>
-    </div>
-    <div class="compare-wrap">
-      <table class="compare">
-        <thead>
-          <tr><td></td><th scope="col">Local shop</th><th scope="col" class="cmp-tekrio-head">TEKRIO</th></tr>
-        </thead>
-        <tbody>
-        <tr>
-          <th scope="row">Price</th>
-          <td class="cmp-shop"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>One shop&rsquo;s quote</td>
-          <td class="cmp-tekrio"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>The highest offer from multiple verified buyers</td>
-        </tr>
-        <tr>
-          <th scope="row">Haggling</th>
-          <td class="cmp-shop"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>Bargain at the counter</td>
-          <td class="cmp-tekrio"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>No haggling</td>
-        </tr>
-        <tr>
-          <th scope="row">Who buys it</th>
-          <td class="cmp-shop"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>Whoever is behind the counter</td>
-          <td class="cmp-tekrio"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Buyers verified by the TEKRIO team</td>
-        </tr>
-        <tr>
-          <th scope="row">Inspection</th>
-          <td class="cmp-shop"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>The shop&rsquo;s own judgement</td>
-          <td class="cmp-tekrio"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Inspected by a partnered store, IMEI recorded</td>
-        </tr>
-        <tr>
-          <th scope="row">Handover</th>
-          <td class="cmp-shop"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>Carry it to the shop</td>
-          <td class="cmp-tekrio"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Doorstep pickup</td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="section-ink">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">Customer &nbsp;|&nbsp; Retailer &nbsp;|&nbsp; Buyer</span>
-      <h2>One marketplace, three sides working together</h2>
-    </div>
-    <div class="audience-grid">
-      <div class="audience-col">
-        <h3>Customer</h3>
-        <ul>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> Sell a pre-owned device through a simple, guided journey</li>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> Multiple buyer offers, not just one shop's price</li>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> The highest offer brought straight to you</li>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> Complete the sale with doorstep pickup</li>
-        </ul>
-        <a href="/sell.html" class="go">Sell your device &rarr;</a>
-      </div>
-      <div class="audience-col">
-        <h3>Retailer</h3>
-        <ul>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> Earn commission on every device transacted</li>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> Bring more customers into your store</li>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> No need to find buyers or bargain</li>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> List and inspect devices in the TEKRIO app</li>
-        </ul>
-        <a href="/for-retailers.html" class="go">Register your store &rarr;</a>
-      </div>
-      <div class="audience-col">
-        <h3>Buyer</h3>
-        <ul>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> Devices listed by partnered stores and by sellers online</li>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> Condition details, photos &amp; IMEI on every listing</li>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> Reduce sourcing cost and time</li>
-          <li><span class="mark" aria-hidden="true">&#9670;</span> Make offers across listings from one marketplace feed</li>
-        </ul>
-        <a href="/for-buyers.html" class="go">Join as a buyer &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
+<!-- 4. WHY TEKRIO: the comparison table and "Why sell on TEKRIO" merged into one -->
 <section class="section-paper">
   <div class="container">
     <div class="section-head center mx-auto">
-      <span class="kicker">Trust, by design</span>
-      <h2>Why sell on TEKRIO</h2>
+      <span class="kicker">Why TEKRIO</span>
+      <h2>Better than selling to a local shop</h2>
     </div>
-    <div class="marks-grid">
-      <div class="mark-item">
-        <span class="mark-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <div>
-          <h3>Verified buyers</h3>
-          <p>Buyers are verified by the TEKRIO team before they can make offers.</p>
-        </div>
-      </div>
-      <div class="mark-item">
+    <div class="v2-why">
+      <div class="v2-why-card">
         <span class="mark-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V3h9l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
-        <div>
-          <h3>Competitive offers</h3>
-          <p>Multiple buyers make offers on the same device, and you get the highest one.</p>
-        </div>
+        <h3>The highest offer</h3>
+        <p>Several verified buyers make offers on your device, and you get the highest one.</p>
+        <span class="v2-vs">Local shop: one quote</span>
       </div>
-      <div class="mark-item">
-        <span class="mark-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M10 20v-5h4v5"/></svg></span>
-        <div>
-          <h3>Trusted partnered stores</h3>
-          <p>Your device is inspected and the sale completed right at your doorstep.</p>
-        </div>
+      <div class="v2-why-card">
+        <span class="mark-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Verified buyers</h3>
+        <p>Every buyer is checked by the TEKRIO team before they can make offers.</p>
+        <span class="v2-vs">Local shop: whoever is at the counter</span>
       </div>
-      <div class="mark-item">
+      <div class="v2-why-card">
         <span class="mark-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <div>
-          <h3>Transparent &amp; simple</h3>
-          <p>You see the offer before accepting it, any price change needs your approval, and there is no obligation to sell.</p>
-        </div>
+        <h3>No haggling, no surprises</h3>
+        <p>Any price change needs your approval, and there is no obligation to sell.</p>
+        <span class="v2-vs">Local shop: bargain at the counter</span>
+      </div>
+      <div class="v2-why-card">
+        <span class="mark-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10h3l2.5 3v4h-5.5"/></svg></span>
+        <h3>Doorstep pickup</h3>
+        <p>The buyer checks the phone at your door, records its IMEI and pays you on the spot.</p>
+        <span class="v2-vs">Local shop: carry it there</span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="cta-band">
+<!-- 5. STATEMENT (existing scroll effect) -->
+<section class="statement-section">
   <div class="container">
-    <h2>Ready to sell your pre-owned device?</h2>
-    <p>Join the TEKRIO marketplace as a customer, retailer or buyer.</p>
-    <div class="cta-row">
-      <a href="/sell.html" class="btn btn-gold">Sell Your Device</a>
-      <a href="/for-retailers.html#register" class="btn btn-outline-light">Register Your Store</a>
-      <a href="/for-buyers.html#join" class="btn btn-outline-light">Join as Buyer</a>
+    <p class="scroll-statement" data-scroll-statement>Your phone. Verified buyers. One best offer, collected from your door.</p>
+  </div>
+</section>
+
+<!-- 6. TOP QUESTIONS: answers without leaving the page -->
+<section class="section-paper">
+  <div class="container" style="max-width:820px;">
+    <div class="section-head center mx-auto">
+      <span class="kicker">Questions</span>
+      <h2>Before you sell</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="v2-q1">How are offers decided?<span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="v2-q1"><div class="faq-a-inner">Independent, verified buyers make offers based on your device's model, condition and photos. You get the highest of their offers and you're under no obligation to accept. If the actual condition differs from what you described, the buyer can propose a lower price, and it only changes if you approve it.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="v2-q2">When and how do I get paid?<span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="v2-q2"><div class="faq-a-inner">The buyer pays you directly at your door, by UPI or cash, when they collect the phone. You give them the handover code from your offer page, then confirm the payment there to complete the sale.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="v2-q3">Are there any charges?<span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="v2-q3"><div class="faq-a-inner">No. Selling on TEKRIO is free for you: the buyer pays TEKRIO's fee, not you.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="v2-q4">What should I keep ready for the pickup?<span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="v2-q4"><div class="faq-a-inner">The phone with its accessories (box, bill and charger if you have them) and a government photo ID. Back up your data and sign out of your accounts first.</div></div>
+      </div>
+    </div>
+    <p class="text-center" style="margin:24px 0 0;"><a href="/faq.html" class="v2-link">See all questions &rarr;</a></p>
+  </div>
+</section>
+
+<!-- 7. RETAILERS AND BUYERS: one compact row instead of full sections -->
+<section class="v2-partners-section">
+  <div class="container">
+    <div class="v2-partners">
+      <a href="/for-retailers.html" class="v2-partner">
+        <span class="kicker">For retailers</span>
+        <h3>Earn on every device you list</h3>
+        <p>Bring customers into your store and earn commission, without finding buyers or bargaining.</p>
+        <span class="v2-link">Register your store &rarr;</span>
+      </a>
+      <a href="/for-buyers.html" class="v2-partner">
+        <span class="kicker">For buyers</span>
+        <h3>Source verified devices</h3>
+        <p>Listings from partnered stores and online sellers, with condition details, photos and IMEI.</p>
+        <span class="v2-link">Join as a buyer &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
+
+<!-- 8. ONE FINAL ACTION -->
+<section class="cta-band">
+  <div class="container">
+    <h2>Ready to sell your phone?</h2>
+    <p>It takes a few minutes to tell us about it, and there's no obligation to sell.</p>
+    <div class="cta-row">
+      <a href="/sell.html" class="btn btn-gold">Sell Your Device</a>
+    </div>
+  </div>
+</section>
+
+<script src="/js/home.js" defer></script>
